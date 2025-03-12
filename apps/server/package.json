@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "prebuild": "rm -rf dist",
-    "build": "nest build",
+    "build": "node init && nest build",
     "vercel-build": "nest build && mkdir -p /vercel/output && cp -r dist/* /vercel/output/ && cp -r node_modules /vercel/output/ && cp tsconfig.json /vercel/output/",
-    "dev": "nest start --watch",
-    "start": "node dist/main",
+    "dev": "node init && nest start --watch",
+    "start": "node init && node dist/main",
     "test": "jest"
   },
   "dependencies": {

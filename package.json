@@ -1,28 +1,28 @@
 {
-    "name": "monorepo-template",
-    "version": "1.0.0",
-    "private": true,
-    "scripts": {
-      "setup:env": "node setup-env.js",
-      "dev": "pnpm setup:env && pnpm build:common && pnpm --parallel --stream -r dev",
-      "build:common": "pnpm --filter common build",
-      "build": "pnpm build:common && pnpm --filter client build && pnpm --filter server build",
-      "vercel-build": "pnpm build && pnpm --filter server vercel-build",
-      "start": "concurrently \"pnpm --filter server start\" \"pnpm --filter client start\"",
-      "clean": "rm -rf node_modules **/node_modules",
-      "install:clean": "pnpm clean && pnpm install",
-      "test": "pnpm -r test",
-      "lint": "pnpm -r lint"
-    },
-    "engines": {
-      "node": ">=18.0.0",
-      "pnpm": ">=8.0.0"
-    },
-    "packageManager": "pnpm@8.15.4",
-    "resolutions": {
-      "@letta-ai/letta-client": "0.1.36"
-    },
-    "devDependencies": {
-      "concurrently": "^8.2.2"
-    }
+  "name": "monorepo-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup:env": "node setup-env.js",
+    "dev": "node init && pnpm setup:env && pnpm build:common && pnpm --parallel --stream -r dev",
+    "build:common": "node init && pnpm --filter common build",
+    "build": "node init && pnpm build:common && pnpm --filter client build && pnpm --filter server build",
+    "vercel-build": "pnpm build && pnpm --filter server vercel-build",
+    "start": "node init && concurrently \"pnpm --filter server start\" \"pnpm --filter client start\"",
+    "clean": "rm -rf node_modules **/node_modules",
+    "install:clean": "pnpm clean && pnpm install",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.4",
+  "resolutions": {
+    "@letta-ai/letta-client": "0.1.36"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
+}
